@@ -25,6 +25,11 @@ export const recordsApi = {
     const response = await api.get(API_ENDPOINTS.STATUSES);
     return response.data;
   },
+
+  create: async (recordData) => {
+    const response = await api.post(API_ENDPOINTS.RECORDS, recordData);
+    return response.data;
+  },
 };
 
 export default recordsApi;

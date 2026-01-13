@@ -3,17 +3,25 @@ import useRecords from '../../hooks/useRecords';
 import useDepartments from '../../hooks/useDepartments';
 import SearchAndFilters from './SearchAndFilters';
 import RecordsTable from './RecordsTable';
+import CreateRecordForm from './CreateRecordForm';
 
 function RecordsList() {
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [departmentFilter, setDepartmentFilter] = useState('');
+  const [refreshKey, setRefreshKey] = useState(0);
   
-  const { records, loading, error } = useRecords(searchTerm, statusFilter, departmentFilter);
+  const { records, loading, error } = useRecords(searchTerm, statusFilter, departmentFilter, refreshKey);
   const departments = useDepartments();
+
+  const handleRecordCreated = () => {
+    setRefreshKey(prev => prev + 1);
+  };
 
   return (
     <div className="p-4 md:p-6 max-w-7xl mx-auto">
+      <CreateRecordForm onSuccess={handleRecordCreated} />
+
       <h2 className="text-2xl font-bold text-gray-800 mb-6">Clinical Records</h2>
 
       <SearchAndFilters
