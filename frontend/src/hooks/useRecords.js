@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import recordsApi from '../services/recordsApi';
 
-function useRecords(searchTerm, statusFilter, departmentFilter) {
+function useRecords(searchTerm, statusFilter, departmentFilter, refreshKey) {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -28,7 +28,7 @@ function useRecords(searchTerm, statusFilter, departmentFilter) {
     };
 
     fetchRecords();
-  }, [searchTerm, statusFilter, departmentFilter]);
+  }, [searchTerm, statusFilter, departmentFilter, refreshKey]);
 
   return { records, loading, error };
 }
