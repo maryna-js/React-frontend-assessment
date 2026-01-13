@@ -1,18 +1,12 @@
 import React from 'react';
-import './App.css';
+import Layout from './layouts/Layout';
+import RecordsList from './components/features/RecordsList';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <h1 className="text-3xl font-bold text-blue-600">
-          Q-Centrix Clinical Records Management
-        </h1>
-        <p className="mt-4 text-gray-600">
-          Welcome! Please build the frontend application according to the assessment requirements.
-        </p>
-      </header>
-    </div>
+    <Layout>
+      <RecordsList />
+    </Layout>
   );
 }
 
